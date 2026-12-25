@@ -26,8 +26,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // Images are already sized, compressed WebP files, so serve them as they are instead of
+  // spending Vercel image transformations on every width. `qualities` only applies if this is turned off.
   images: {
-    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
     qualities: [75, 90],
   },
   async headers() {
