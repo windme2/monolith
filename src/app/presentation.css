@@ -1,0 +1,350 @@
+.brand-track .tech-category {
+  width: clamp(181px, 14vw, 220px);
+  gap: 10px;
+  font: 700 1rem var(--font-space-grotesk);
+  color: #16365a;
+}
+.stage-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--border-strong);
+  z-index: 1;
+}
+.stage-progress i {
+  display: block;
+  height: 100%;
+  background: var(--navy);
+  transform-origin: left;
+}
+/* Project path: a timeline, horizontal on wide screens and vertical on phones. */
+.route-text {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+.route-text li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 30px 14px 0 0;
+  line-height: 1.35;
+}
+.route-text li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #86f5e3;
+  box-shadow: 0 0 0 4px #86f5e32e;
+}
+.route-text li:last-child::before {
+  background: white;
+  box-shadow: 0 0 0 4px #ffffff38;
+}
+.route-text li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 22px;
+  right: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #86f5e3b3, #86f5e336);
+}
+@media (max-width: 600px) {
+  .route-text {
+    flex-direction: column;
+  }
+  .route-text li {
+    flex: none;
+    padding: 0 0 22px 34px;
+  }
+  .route-text li:last-child {
+    padding-bottom: 0;
+  }
+  .route-text li::before {
+    top: 4px;
+  }
+  .route-text li:not(:last-child)::after {
+    top: 22px;
+    bottom: -2px;
+    left: 5px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #86f5e3b3, #86f5e336);
+  }
+}
+.demo-caption {
+  margin-top: 8px;
+  color: #526882;
+  font-size: 0.9rem;
+}
+@keyframes connect-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes draw-icon {
+  from {
+    stroke-dashoffset: 110;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle-deck {
+  from {
+    transform: translateY(var(--lift));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes print-line {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 -10px;
+  }
+  to {
+    clip-path: inset(0);
+    translate: 0 0;
+  }
+}
+@keyframes frame-photo {
+  from {
+    scale: 1.065;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes step-in {
+  from {
+    translate: 18px 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes handover-row-in {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes case-photo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes relay-step {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: translateX(0);
+  }
+}
+@keyframes phase-rise {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes route-dot {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes route-line-down {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes signal-pop {
+  0% {
+    transform: scale(0.72);
+  }
+  65% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-presented] .hub .deck {
+    animation: settle-deck 0.78s var(--ease-mechanical) backwards;
+  }
+  .hub .deck-0 {
+    --lift: -38px;
+  }
+  .hub .deck-1 {
+    --lift: -18px;
+  }
+  .hub .deck-2 {
+    --lift: -5px;
+  }
+  .ecosystem[data-presented] .brand-heading::before,
+  .ecosystem[data-presented] .brand-heading::after {
+    transform-origin: right;
+    animation: connect-line 0.85s var(--ease-mechanical) backwards;
+  }
+  .ecosystem[data-presented] .brand-heading::after {
+    transform-origin: left;
+  }
+  .finder-layout[data-presented] .finder-empty svg :is(rect, path) {
+    stroke-dasharray: 110;
+    animation: draw-icon 1s var(--ease-mechanical) var(--start, 0ms) backwards;
+  }
+  .resources[data-presented] img,
+  .product[data-presented] > img {
+    animation: frame-photo 0.82s var(--ease-mechanical);
+  }
+  .case-photo + .case-photo[data-layer="visible"] {
+    animation: case-photo-fade var(--dur-base) ease-out;
+  }
+  #deployments[data-presented] .scene strong {
+    animation: print-line 0.52s 0.09s var(--ease-mechanical) backwards;
+  }
+  #deployments[data-presented] .handover li {
+    animation: handover-row-in 0.36s var(--ease-mechanical) backwards;
+  }
+  .phase-toggle,
+  .phase-toggle::after {
+    transition:
+      transform var(--dur-base) var(--ease-mechanical),
+      opacity var(--dur-fast) var(--ease-mechanical);
+  }
+  .view-controls button:active {
+    transform: scale(0.9);
+  }
+  .view-controls button:active svg {
+    transform: scale(0.8);
+  }
+  .view-controls svg {
+    transition: transform var(--dur-fast) var(--ease-mechanical);
+  }
+  .response-path li {
+    animation: relay-step 0.36s var(--ease-mechanical) backwards;
+  }
+  .response-path li:first-child svg {
+    animation: signal-pop 0.34s var(--ease-mechanical) backwards;
+  }
+  .readings dd {
+    animation: relay-step 0.28s var(--ease-mechanical) backwards;
+  }
+  .equipment-copy h3,
+  .layer-copy h3 {
+    animation: step-in 0.36s var(--ease-mechanical);
+  }
+  .plan-result .route-text li::before {
+    animation: route-dot var(--dur-base) var(--ease-mechanical) backwards;
+    animation-delay: calc(var(--n, 0) * 0.3s);
+  }
+  .plan-result .route-text li::after {
+    transform-origin: left;
+    animation: connect-line 0.3s var(--ease-mechanical) backwards;
+    animation-delay: calc(var(--n, 0) * 0.3s + 0.16s);
+  }
+  .plan-result .route-text .route-label {
+    display: block;
+    animation: uncover var(--dur-base) var(--ease-mechanical) backwards;
+    animation-delay: calc(var(--n, 0) * 0.3s + 0.08s);
+  }
+  @media (max-width: 600px) {
+    .plan-result .route-text li::after {
+      transform-origin: top;
+      animation-name: route-line-down;
+    }
+  }
+  .response-path li:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .response-path li:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  #deployments[data-presented] .handover li:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  #deployments[data-presented] .handover li:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .process[data-presented] .phase-crop {
+    animation: phase-rise var(--dur-slow) var(--ease-mechanical);
+  }
+  .phase-body {
+    transition:
+      grid-template-rows var(--dur-slow) var(--ease-mechanical),
+      visibility 0s linear var(--dur-slow);
+  }
+  .phase-body[data-open="true"] {
+    transition:
+      grid-template-rows var(--dur-slow) var(--ease-mechanical),
+      visibility 0s;
+  }
+  .stage-progress i {
+    transition: transform 0.5s var(--ease-mechanical);
+  }
+  .osi-layout[data-presented] .layers button,
+  .catalog[data-presented] > a {
+    animation: step-in 0.55s var(--ease-mechanical) backwards;
+  }
+  :is(.layers, .catalog) > :nth-child(2) {
+    animation-delay: 55ms;
+  }
+  :is(.layers, .catalog) > :nth-child(3) {
+    animation-delay: 110ms;
+  }
+  :is(.layers, .catalog) > :nth-child(4) {
+    animation-delay: 165ms;
+  }
+  :is(.layers, .catalog) > :nth-child(5) {
+    animation-delay: 220ms;
+  }
+  :is(.layers, .catalog) > :nth-child(6) {
+    animation-delay: 275ms;
+  }
+  :is(.layers, .catalog) > :nth-child(7) {
+    animation-delay: 330ms;
+  }
+  .quote[data-presented] form {
+    animation: step-in 0.55s var(--ease-mechanical);
+  }
+}
