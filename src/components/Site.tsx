@@ -63,7 +63,7 @@ export function Site({ path }: { path: string }) {
     document.documentElement.lang = th ? "th" : "en";
     document.title = !path
       ? BRAND.wordmark + " | " + BRAND.tagline
-      : routes[path][th ? 1 : 0] + " | " + BRAND.wordmark;
+      : routes[path][th ? 1 : 0] + ", " + BRAND.wordmark;
     const canonical = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',
     );

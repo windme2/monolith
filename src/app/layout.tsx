@@ -28,7 +28,7 @@ const TITLE = `${BRAND.wordmark} | ${BRAND.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: BRAND.url ? new URL(BRAND.url) : undefined,
-  title: { default: TITLE, template: `%s | ${BRAND.wordmark}` },
+  title: { default: TITLE, template: `%s, ${BRAND.wordmark}` },
   description: BRAND.description,
   applicationName: BRAND.name,
   icons: { icon: "/monolith.svg" },
